@@ -11,7 +11,7 @@ The following is a recipe for testing Cassandra scale from a cluster of 2 nodes 
   ```
 1. Short warm up run
   ```
-  ./ec2-stress.sh 1 -e "load_name=init.v1" -e "stress_options='-errors ignore'" -e "command_options=duration=3m" -e "threads=750" -e "clean_data=true"
+  ./ec2-stress.sh 1 -e "load_name=init.v1" -e "stress_options='-errors ignore'" -e "command_options=duration=3m" -e "threads=750" -e "clean_data=true" -e "server=cassandra"
   ```
 1. Adding stopped nodes to the cluster
   ```
@@ -19,7 +19,7 @@ The following is a recipe for testing Cassandra scale from a cluster of 2 nodes 
   ```
 1. Running a long stress test (45 min)
   ```
-  ./ec2-stress.sh 1 -e "load_name=scale_from_2_to_10.m3.large.v1" -e "stress_options='-errors ignore'" -e   "command_options=duration=45m" -e "threads=750" -e "clean_data=true" -v 2>&1 | tee stress.log & sleep 600 ; 
+  ./ec2-stress.sh 1 -e "load_name=scale_from_2_to_10.m3.large.v1" -e "stress_options='-errors ignore'" -e   "command_options=duration=45m" -e "threads=750" -e "clean_data=true" -e "server=cassandra" -v 2>&1 | tee stress.log & sleep 600 ; 
   ```
 1. Starting the stopped servers one by one
   ```
