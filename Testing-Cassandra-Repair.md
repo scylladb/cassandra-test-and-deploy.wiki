@@ -24,7 +24,7 @@ The following bring the system to a state repair is needed, and will do substant
 
 1. Insert 1M rows
   ```
-  ./ec2-stress.sh 1 -e "load_name=load_data1.rf2" -e "stress_options='-schema \"replication(factor=2)\"'" -e "command_options=n=1000000" -e "clean_data=false"
+  ./ec2-stress.sh 1 -e "load_name=load_data1.rf2" -e "stress_options='-schema \"replication(factor=2)\"'" -e "command_options=n=1000000" -e "clean_data=false" -e "server=cassandra"
   ```
 
 1. Take the server up again
