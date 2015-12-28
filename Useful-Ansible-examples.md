@@ -11,3 +11,13 @@ You still need to restart the server to apply. Using
 
 * Update the snitch in all Scylla servers
 ```ansible -i inventories/ec2/ Scylla --limit "tag_user_`echo $ANSIBLE_EC2_PREFIX`" -m lineinfile -a "dest='/etc/scylla/scylla.yaml' regexp='endpoint_snitch: SimpleSnitch' line='endpoint_snitch: Ec2Snitch'" -u fedora --sudo```
+
+* stop scylla servers
+```
+ansible-playbook -i inventories/ec2/ --limit "tag_user_`echo $ANSIBLE_EC2_PREFIX`" stop_server.yaml -vvv
+```
+
+* start all stopped scylla servers
+```
+./ec2-start-server.sh
+```
