@@ -1,5 +1,7 @@
+The following is a recipe for testing Scylla / Cassandra scale from a cluster of 2 nodes to a cluster of 10 nodes, while measuring throughput with cassandra-stress
 
-The following is a recipe for testing Cassandra scale from a cluster of 2 nodes to a cluster of 10 nodes, while measuring throughput with cassandra-stress
+Switch Cassandra with Scylla on all commands below to test Scylla.
+
 
 1.  Launching a 2 node cluster
   ```
@@ -15,7 +17,7 @@ The following is a recipe for testing Cassandra scale from a cluster of 2 nodes 
   ```
 1. Adding stopped nodes to the cluster
   ```
-  ./ec2-add-node-to-cluster.sh  -e "cluster_nodes=8" -e "stopped=true" -e "instance_type=m3.large" -e   "install=false"
+  ./ec2-add-node-to-cluster.sh  -e "server=Cassandra" -e "cluster_nodes=8" -e "stopped=true" -e "instance_type=m3.large" -e   "install=false"
   ```
 1. Running a long stress test (45 min)
   ```
