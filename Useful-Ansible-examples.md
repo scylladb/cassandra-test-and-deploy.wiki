@@ -14,7 +14,7 @@ You still need to restart the server to apply. Using
 
 * stop scylla servers
 ```
-ansible-playbook -i inventories/ec2/ --limit "tag_user_`echo $ANSIBLE_EC2_PREFIX`" stop_server.yaml -vvv
+ansible-playbook -i inventories/ec2/ --limit "Scylla:&tag_user_`echo $ANSIBLE_EC2_PREFIX`" stop_server.yaml -vvv
 ```
 
 * start all stopped scylla servers
