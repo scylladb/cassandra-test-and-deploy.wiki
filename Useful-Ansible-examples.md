@@ -10,7 +10,7 @@ You still need to restart the server to apply. Using
 ```ansible-playbook -i inventories/ec2/ --limit '!SeedsExIP' stop_server.yaml```
 
 * Update the snitch in all Scylla servers
-```ansible -i inventories/ec2/ Scylla --limit "tag_user_`echo $ANSIBLE_EC2_PREFIX`" -m lineinfile -a "dest='/etc/scylla/scylla.yaml' regexp='endpoint_snitch: SimpleSnitch' line='endpoint_snitch: Ec2Snitch'" -u fedora --sudo```
+```ansible -i inventories/ec2/ Scylla --limit "tag_user_`echo $ANSIBLE_EC2_PREFIX`" -m lineinfile -a "dest='/etc/scylla/scylla.yaml' regexp='endpoint_snitch: SimpleSnitch' line='endpoint_snitch: Ec2Snitch'" -u centos --sudo```
 
 * stop scylla servers
 ```
